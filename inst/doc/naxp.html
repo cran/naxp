@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Get started with naxps</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Get started with naxps</h1>
+
+
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(naxp)</span></code></pre></div>
+<p>A <strong>naxp</strong> maps text-based codes, e.g. postcodes, to
+integers and back again.</p>
+<p>If you haven’t already, please first take the <a href="https://naxp.org/#quick-tour"><strong>naxp</strong> quick
+tour</a>.</p>
+<div id="create-a-naxp" class="section level2">
+<h2>Create a <strong>naxp</strong></h2>
+<p>For the purpose of illustration, we’ll roll our own Netherlands
+postcode <strong>naxp</strong><a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>.</p>
+<p>A Netherlands postcode is four digits followed by two letters,
+officially with a space between the digits and the two letters, although
+this is often omitted in electronic data.</p>
+<p>This <strong>naxp</strong> accepts both forms (but treats the version
+with a space as the canonical version):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>NL_postcode_x <span class="ot">&lt;-</span> <span class="fu">naxp_parse</span>(r<span class="st">&quot;(\9\9\9\9 \s!! \A\A)&quot;</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>NL_postcode_x</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; &lt;naxp&gt; \9\9\9\9 \s!! \A\A</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; Maximum encoded value: 6760000</span></span></code></pre></div>
+<p>We’ve used a raw string, <code>r&quot;(...)&quot;</code>, because
+<strong>naxp</strong>s use backslashes (like regexes) and in a normal
+string every backslash would have to be doubled.</p>
+<p>The <code>!!</code> syntax means</p>
+<ul>
+<li>the preceding item makes no difference to the encoding whether or
+not it’s present, and</li>
+<li><em>include it</em> when decoding the encoded value back to
+text.</li>
+</ul>
+<p>This <strong>naxp</strong> maps every postcode that fits the pattern
+to an integer from 1 to 6 760 000, with no gaps.</p>
+<p>Let’s take it for a test drive:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>postcodes_as_text <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;1012 AB&quot;</span>, <span class="st">&quot;1012AB&quot;</span>, <span class="st">&quot;1012-AB&quot;</span>, <span class="st">&quot;not a postcode&quot;</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>postcodes <span class="ot">&lt;-</span> <span class="fu">naxp_encode</span>(postcodes_as_text, NL_postcode_x)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>postcodes</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; &lt;naxp_encoded[4]&gt; \9\9\9\9 \s!! \A\A</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; [1] 1012 AB       1012 AB       &lt;invalid (0)&gt; &lt;invalid (0)&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="fu">as.integer</span>(postcodes)</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; [1] 684114 684114      0      0</span></span></code></pre></div>
+<p>Note that both <code>1012 AB</code> and <code>1012AB</code> were
+mapped to the same encoded value.</p>
+<p>The invalid text, including <code>1012-AB</code>, was mapped to
+<code>0</code><a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>.</p>
+<p>We can go in the other direction, i.e. decode the encoded value back
+to text:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">naxp_decode</span>(postcodes) <span class="co"># No need for the naxp (NL_postcode_x)</span></span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;1012 AB&quot; &quot;1012 AB&quot; NA        NA</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">naxp_decode</span>(<span class="dv">684114</span><span class="dt">L</span>, NL_postcode_x) <span class="co"># Decoding raw numbers requires a naxp</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;1012 AB&quot;</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="fu">naxp_decode</span>(<span class="dv">0</span><span class="dt">L</span>, NL_postcode_x) <span class="co"># 0 means invalid -- it decodes to NA</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; [1] NA</span></span></code></pre></div>
+<p>As promised, decoding gives the form with the space,
+i.e. <code>1012 AB</code>.</p>
+<p>Note that the first line above did not need the original
+<strong>naxp</strong> because it is already included in the vector’s
+attributes.</p>
+<p>Encoded values that are negative or greater than the maximum raise an
+error:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">naxp_decode</span>(<span class="dv">6760001</span><span class="dt">L</span>, NL_postcode_x)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; Error in `naxp_decode()`:</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; ! x[1] is 6760001, above the naxp&#39;s maximum encoded value of 6760000.</span></span></code></pre></div>
+<p>For convenience, you can check whether text is valid for a
+<strong>naxp</strong> and convert it to the canonical form <em>without
+encoding it</em> using the following functions:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">naxp_accepts</span>(postcodes_as_text, NL_postcode_x)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE  TRUE FALSE FALSE</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">naxp_canonical_form</span>(postcodes_as_text, NL_postcode_x)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;1012 AB&quot; &quot;1012 AB&quot; NA        NA</span></span></code></pre></div>
+<p>You can obtain properties of a <strong>naxp</strong>:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">naxp_pattern</span>(NL_postcode_x)) <span class="co"># Text pattern used to define the naxp</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt; \9\9\9\9 \s!! \A\A</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">naxp_max_encoded_value</span>(NL_postcode_x) <span class="co"># Maximum encoded value</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; [1] 6760000</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="fu">naxp_max_length</span>(NL_postcode_x) <span class="co"># Maximum decoded text length</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; [1] 7</span></span></code></pre></div>
+</div>
+<div id="encoded-values-in-data" class="section level2">
+<h2>Encoded values in data</h2>
+<p>The <code>naxp_encode()</code> function returns a
+<code>naxp_encoded</code> vector of encoded values, an S3 class. As
+noted above, a <code>naxp_encoded</code> also includes the
+<strong>naxp</strong> used to encode the values.</p>
+<p>A <code>naxp_encoded</code> looks like text when printed, including
+when it’s part of a data frame:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>offices <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="at">office =</span> <span class="fu">c</span>(<span class="st">&quot;Amsterdam&quot;</span>, <span class="st">&quot;Maastricht&quot;</span>, <span class="st">&quot;Head office&quot;</span>),</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">postcode =</span> <span class="fu">naxp_encode</span>(<span class="fu">c</span>(<span class="st">&quot;1012 AB&quot;</span>, <span class="st">&quot;6211 CA&quot;</span>, <span class="st">&quot;1012AB&quot;</span>), NL_postcode_x)</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>)</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>offices</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;        office postcode</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; 1   Amsterdam  1012 AB</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; 2  Maastricht  6211 CA</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; 3 Head office  1012 AB</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>offices[offices<span class="sc">$</span>postcode <span class="sc">==</span> <span class="st">&quot;1012 AB&quot;</span>, ]</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;        office postcode</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; 1   Amsterdam  1012 AB</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; 3 Head office  1012 AB</span></span></code></pre></div>
+<p>Comparing a <code>naxp_encoded</code> with text encodes the text
+before the comparison. This is why, in the above, the encoded values for
+<code>&quot;1012AB&quot;</code> and <code>&quot;1012 AB&quot;</code> both match
+<code>&quot;1012 AB&quot;</code>.</p>
+<p><code>sort()</code> sorts by encoded value.</p>
+<p>To turn bare encoded values, e.g. values read back from a database or
+a file, back into a <code>naxp_encoded</code> vector, use
+<code>naxp_encoded()</code>:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">naxp_encoded</span>(<span class="fu">c</span>(<span class="dv">684114</span>, <span class="dv">0</span>), NL_postcode_x)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co">#&gt; &lt;naxp_encoded[2]&gt; \9\9\9\9 \s!! \A\A</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; [1] 1012 AB       &lt;invalid (0)&gt;</span></span></code></pre></div>
+<p>It checks every value, so an illegal one is an error:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">naxp_encoded</span>(<span class="dv">6760001</span><span class="dt">L</span>, NL_postcode_x)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co">#&gt; Error in `naxp_encoded()`:</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt; ! values[1] is 6760001, above the naxp&#39;s maximum encoded value of 6760000.</span></span></code></pre></div>
+</div>
+<div id="naxp-constraints-in-r" class="section level2">
+<h2><strong>naxp</strong> constraints in R</h2>
+<p>The <strong>naxp</strong> specification permits up to
+2<sup>64</sup>−1 encoded values but R does not have built-in 64-bit
+integers. Consequently,</p>
+<ul>
+<li><strong>naxp</strong>s with a maximum encoded value up to
+2<sup>31</sup>−1 are stored as <code>integer</code>,</li>
+<li><strong>naxp</strong>s with a maximum encoded value up to
+2<sup>53</sup> are stored as <code>double</code>, otherwise</li>
+<li>the functions that return or accept encoded values, such as
+<code>naxp_encode()</code> and <code>naxp_decode()</code>, raise an
+error<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a>.</li>
+</ul>
+</div>
+<div id="standard-naxps" class="section level2">
+<h2>Standard <strong>naxp</strong>s</h2>
+<p>Standard <strong>naxp</strong>s are provided for widely used code
+systems. The benefits are:</p>
+<ul>
+<li>Safety – a hand-written pattern can contain mistakes that silently
+change the encoding, whereas a standard one has been tested and is fixed
+for all time.</li>
+<li>Consistent encoding – all variants of a standard encode
+consistently, i.e. any text accepted by two variants results in the same
+encoded value.</li>
+<li>Commonality – the standards are the same in all languages in which
+<strong>naxp</strong>s are implemented.</li>
+</ul>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">naxp_standards</span>()[, <span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;variant&quot;</span>)]</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="co">#&gt;                   id           variant</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="co">#&gt; 1        uk-postcode           default</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt; 2        uk-postcode  padding-tolerant</span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 3        uk-postcode padding-canonical</span></span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt; 4            eircode           default</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a><span class="co">#&gt; 5            eircode      no-separator</span></span>
+<span id="cb11-8"><a href="#cb11-8" tabindex="-1"></a><span class="co">#&gt; 6        nl-postcode           default</span></span>
+<span id="cb11-9"><a href="#cb11-9" tabindex="-1"></a><span class="co">#&gt; 7        nl-postcode      no-separator</span></span>
+<span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="co">#&gt; 8        nl-postcode   hyphen-tolerant</span></span>
+<span id="cb11-11"><a href="#cb11-11" tabindex="-1"></a><span class="co">#&gt; 9  flight-designator           default</span></span>
+<span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt; 10 flight-designator            strict</span></span></code></pre></div>
+<p>We could have created our Netherlands postcode <strong>naxp</strong>
+using</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>NL_postcode_x2 <span class="ot">&lt;-</span> <span class="fu">naxp_standard</span>(<span class="st">&quot;nl-postcode&quot;</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">naxp_compare</span>(NL_postcode_x, NL_postcode_x2)</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt;   accepted_text        encoding canonical_forms </span></span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt;         &quot;equal&quot;         &quot;equal&quot;         &quot;equal&quot;</span></span></code></pre></div>
+<p>All three relationships are “equal”, which means that our
+<strong>naxp</strong> and the standard one behave identically.</p>
+<p>For detailed information on all available standard
+<strong>naxp</strong>s, see <a href="https://naxp.org/standard/">naxp.org/standard</a>.</p>
+</div>
+<div id="comparing-and-migrating-naxps" class="section level2">
+<h2>Comparing and migrating <strong>naxp</strong>s</h2>
+<p>In the above, we used <code>naxp_compare()</code> to check that our
+hand-written Netherlands postcode <strong>naxp</strong> was the same as
+the standard one. The definitions were the same so this was trivially
+true, but things are not always so simple.</p>
+<p>Let’s imagine that we have new incoming postcode data that uses
+hyphen separators, e.g. <code>1012-AB</code> (which is not uncommon in
+the Netherlands).</p>
+<p>The <code>naxp</code> package provides a <code>hyphen-tolerant</code>
+variant for Netherlands postcodes, but is this safe to use without
+re-encoding the encoded values we’ve already stored?</p>
+<p>Let’s find out:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>NL_postcode_HT_x <span class="ot">&lt;-</span> <span class="fu">naxp_standard</span>(<span class="st">&quot;nl-postcode&quot;</span>, <span class="st">&quot;hyphen-tolerant&quot;</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">naxp_compare</span>(NL_postcode_x, NL_postcode_HT_x)</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt;   accepted_text        encoding canonical_forms </span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt;     &quot;subset_of&quot;     &quot;subset_of&quot;         &quot;equal&quot;</span></span></code></pre></div>
+<p>This comparison tells us:</p>
+<ul>
+<li><code>accepted_text</code> being <code>&quot;subset_of&quot;</code> means the
+<code>hyphen-tolerant</code> <strong>naxp</strong> accepts all text the
+existing one does, and more.</li>
+<li><code>encoding</code> being <code>&quot;subset_of&quot;</code> means every
+text accepted by the existing <strong>naxp</strong> has the same encoded
+value under the <code>hyphen-tolerant</code> <strong>naxp</strong>,
+<em>but</em> the <code>hyphen-tolerant</code> <strong>naxp</strong> also
+accepts text that is invalid under the existing
+<strong>naxp</strong>.</li>
+<li><code>canonical_forms</code> being <code>&quot;equal&quot;</code> means both
+<strong>naxp</strong>s decode to the same texts.</li>
+</ul>
+<p>This means it <em>is</em> safe to replace the existing
+<strong>naxp</strong> with the <code>hyphen-tolerant</code>
+<strong>naxp</strong>. Here is the difference in practice:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>postcodes_as_text</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;1012 AB&quot;        &quot;1012AB&quot;         &quot;1012-AB&quot;        &quot;not a postcode&quot;</span></span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co"># Rejects &quot;1012-AB&quot;:</span></span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="fu">as.integer</span>(<span class="fu">naxp_encode</span>(postcodes_as_text, NL_postcode_x))</span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; [1] 684114 684114      0      0</span></span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co"># Accepts &quot;1012-AB&quot;:</span></span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="fu">as.integer</span>(<span class="fu">naxp_encode</span>(postcodes_as_text, NL_postcode_HT_x))</span>
+<span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt; [1] 684114 684114 684114      0</span></span></code></pre></div>
+<p>See <a href="https://naxp.org/migrate/">naxp.org/migrate</a> to play
+with an interactive version (which also helps interpret the results if
+you are considering migrating a <strong>naxp</strong>).</p>
+</div>
+<div id="errors" class="section level2">
+<h2>Errors</h2>
+<p>An invalid <strong>naxp</strong> pattern raises a
+<code>naxp_error</code>, which includes diagnostics about the error and
+its location.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a><span class="fu">naxp_parse</span>(r<span class="st">&quot;(\9\9\9\9 [A-)&quot;</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a><span class="co">#&gt; Error in `naxp_parse()`:</span></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a><span class="co">#&gt; ! NAXP1025 at 9..10: This character set is not closed. Add a &#39;]&#39;.</span></span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a><span class="co">#&gt;   The error is at &quot;[&quot;, after &quot;\9\9\9\9 &quot;.</span></span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a><span class="co">#&gt; See https://naxp.org/error-codes/#naxp1025</span></span></code></pre></div>
+<p>Use <code>tryCatch()</code> to obtain more information:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>error <span class="ot">&lt;-</span> <span class="fu">tryCatch</span>(<span class="fu">naxp_parse</span>(r<span class="st">&quot;(\9\9\9\9 [A-)&quot;</span>), <span class="at">naxp_error =</span> identity)</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>error<span class="sc">$</span>code</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a><span class="co">#&gt; [1] &quot;NAXP1025&quot;</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>error<span class="sc">$</span>offset</span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt; [1] 9</span></span></code></pre></div>
+<p>The <code>NAXP...</code> error codes are the same in every
+<strong>naxp</strong> library.</p>
+</div>
+<div id="code-generation" class="section level2">
+<h2>Code generation</h2>
+<p><code>naxp_emit()</code> allows you to generate source code in other
+languages, including C++, C# and JavaScript.</p>
+<p>Go to <a href="https://naxp.org/code-gen/">naxp.org/code-gen</a> to
+see this working in practice.</p>
+</div>
+<div class="footnotes footnotes-end-of-document">
+<hr />
+<ol>
+<li id="fn1"><p>In practice, we’d use the <a href="https://naxp.org/standard/#nl-postcode">standard Netherlands
+postcode <strong>naxp</strong></a> instead. This is covered later on
+this page.<a href="#fnref1" class="footnote-back">↩︎</a></p></li>
+<li id="fn2"><p>Not <code>NA</code>! All <strong>naxp</strong> libraries
+<em>always</em> encode invalid text as <code>0</code>.<a href="#fnref2" class="footnote-back">↩︎</a></p></li>
+<li id="fn3"><p>For compatibility with other <strong>naxp</strong>
+implementations, <code>naxp_parse()</code> still parses such a
+<strong>naxp</strong>, and <code>naxp_accepts()</code>,
+<code>naxp_canonical_form()</code>, <code>naxp_compare()</code> and
+<code>naxp_emit()</code> do <em>not</em> raise an error, but instead
+work in line with the <strong>naxp</strong> specification.<a href="#fnref3" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
