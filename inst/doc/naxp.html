@@ -352,11 +352,11 @@ tour</a>.</p>
 postcode <strong>naxp</strong><a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>.</p>
 <p>A Netherlands postcode is four digits followed by two letters,
 officially with a space between the digits and the two letters, although
-this is often omitted in electronic data.</p>
+this is often omitted.</p>
 <p>This <strong>naxp</strong> accepts both forms (but treats the version
 with a space as the canonical version):</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>NL_postcode_x <span class="ot">&lt;-</span> <span class="fu">naxp_parse</span>(r<span class="st">&quot;(\9\9\9\9 \s!! \A\A)&quot;</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>NL_postcode_x</span>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>postcode_naxp <span class="ot">&lt;-</span> <span class="fu">naxp_parse</span>(r<span class="st">&quot;(\9\9\9\9 \s!! \A\A)&quot;</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>postcode_naxp</span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt; &lt;naxp&gt; \9\9\9\9 \s!! \A\A</span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; Maximum encoded value: 6760000</span></span></code></pre></div>
 <p>We’ve used a raw string, <code>r&quot;(...)&quot;</code>, because
@@ -373,7 +373,7 @@ text.</li>
 to an integer from 1 to 6 760 000, with no gaps.</p>
 <p>Let’s take it for a test drive:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>postcodes_as_text <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;1012 AB&quot;</span>, <span class="st">&quot;1012AB&quot;</span>, <span class="st">&quot;1012-AB&quot;</span>, <span class="st">&quot;not a postcode&quot;</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>postcodes <span class="ot">&lt;-</span> <span class="fu">naxp_encode</span>(postcodes_as_text, NL_postcode_x)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>postcodes <span class="ot">&lt;-</span> <span class="fu">naxp_encode</span>(postcodes_as_text, postcode_naxp)</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>postcodes</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; &lt;naxp_encoded[4]&gt; \9\9\9\9 \s!! \A\A</span></span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; [1] 1012 AB       1012 AB       &lt;invalid (0)&gt; &lt;invalid (0)&gt;</span></span>
@@ -385,11 +385,11 @@ mapped to the same encoded value.</p>
 <code>0</code><a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>.</p>
 <p>We can go in the other direction, i.e. decode the encoded value back
 to text:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">naxp_decode</span>(postcodes) <span class="co"># No need for the naxp (NL_postcode_x)</span></span>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">naxp_decode</span>(postcodes) <span class="co"># No need for the naxp (postcode_naxp)</span></span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;1012 AB&quot; &quot;1012 AB&quot; NA        NA</span></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">naxp_decode</span>(<span class="dv">684114</span><span class="dt">L</span>, NL_postcode_x) <span class="co"># Decoding raw numbers requires a naxp</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="fu">naxp_decode</span>(<span class="dv">684114</span><span class="dt">L</span>, postcode_naxp) <span class="co"># Decoding raw numbers requires a naxp</span></span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;1012 AB&quot;</span></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="fu">naxp_decode</span>(<span class="dv">0</span><span class="dt">L</span>, NL_postcode_x) <span class="co"># 0 means invalid -- it decodes to NA</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="fu">naxp_decode</span>(<span class="dv">0</span><span class="dt">L</span>, postcode_naxp) <span class="co"># 0 means invalid -- it decodes to NA</span></span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; [1] NA</span></span></code></pre></div>
 <p>As promised, decoding gives the form with the space,
 i.e. <code>1012 AB</code>.</p>
@@ -398,35 +398,35 @@ i.e. <code>1012 AB</code>.</p>
 attributes.</p>
 <p>Encoded values that are negative or greater than the maximum raise an
 error:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">naxp_decode</span>(<span class="dv">6760001</span><span class="dt">L</span>, NL_postcode_x)</span>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">naxp_decode</span>(<span class="dv">6760001</span><span class="dt">L</span>, postcode_naxp)</span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">#&gt; Error in `naxp_decode()`:</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; ! x[1] is 6760001, above the naxp&#39;s maximum encoded value of 6760000.</span></span></code></pre></div>
 <p>For convenience, you can check whether text is valid for a
 <strong>naxp</strong> and convert it to the canonical form <em>without
 encoding it</em> using the following functions:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">naxp_accepts</span>(postcodes_as_text, NL_postcode_x)</span>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">naxp_accepts</span>(postcodes_as_text, postcode_naxp)</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE  TRUE FALSE FALSE</span></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">naxp_canonical_form</span>(postcodes_as_text, NL_postcode_x)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="fu">naxp_canonical_form</span>(postcodes_as_text, postcode_naxp)</span>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;1012 AB&quot; &quot;1012 AB&quot; NA        NA</span></span></code></pre></div>
 <p>You can obtain properties of a <strong>naxp</strong>:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">naxp_pattern</span>(NL_postcode_x)) <span class="co"># Text pattern used to define the naxp</span></span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">naxp_pattern</span>(postcode_naxp)) <span class="co"># Text pattern used to define the naxp</span></span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt; \9\9\9\9 \s!! \A\A</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">naxp_max_encoded_value</span>(NL_postcode_x) <span class="co"># Maximum encoded value</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="fu">naxp_max_encoded_value</span>(postcode_naxp) <span class="co"># Maximum encoded value</span></span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; [1] 6760000</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="fu">naxp_max_length</span>(NL_postcode_x) <span class="co"># Maximum decoded text length</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="fu">naxp_max_length</span>(postcode_naxp) <span class="co"># Maximum decoded text length</span></span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; [1] 7</span></span></code></pre></div>
 </div>
-<div id="encoded-values-in-data" class="section level2">
-<h2>Encoded values in data</h2>
+<div id="naxp_encoded" class="section level2">
+<h2><code>naxp_encoded</code></h2>
 <p>The <code>naxp_encode()</code> function returns a
-<code>naxp_encoded</code> vector of encoded values, an S3 class. As
-noted above, a <code>naxp_encoded</code> also includes the
-<strong>naxp</strong> used to encode the values.</p>
+<code>naxp_encoded</code> vector of encoded values, an S3 class, which
+(as noted above) includes the <strong>naxp</strong> used to encode the
+values.</p>
 <p>A <code>naxp_encoded</code> looks like text when printed, including
 when it’s part of a data frame:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>offices <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="at">office =</span> <span class="fu">c</span>(<span class="st">&quot;Amsterdam&quot;</span>, <span class="st">&quot;Maastricht&quot;</span>, <span class="st">&quot;Head office&quot;</span>),</span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">postcode =</span> <span class="fu">naxp_encode</span>(<span class="fu">c</span>(<span class="st">&quot;1012 AB&quot;</span>, <span class="st">&quot;6211 CA&quot;</span>, <span class="st">&quot;1012AB&quot;</span>), NL_postcode_x)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">postcode =</span> <span class="fu">naxp_encode</span>(<span class="fu">c</span>(<span class="st">&quot;1012 AB&quot;</span>, <span class="st">&quot;6211 CA&quot;</span>, <span class="st">&quot;1012AB&quot;</span>), postcode_naxp)</span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>)</span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>offices</span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;        office postcode</span></span>
@@ -438,40 +438,25 @@ when it’s part of a data frame:</p>
 <span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; 1   Amsterdam  1012 AB</span></span>
 <span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; 3 Head office  1012 AB</span></span></code></pre></div>
 <p>Comparing a <code>naxp_encoded</code> with text encodes the text
-before the comparison. This is why, in the above, the encoded values for
-<code>&quot;1012AB&quot;</code> and <code>&quot;1012 AB&quot;</code> both match
+<em>before</em> the comparison. This is why, in the above, the encoded
+values for <code>&quot;1012AB&quot;</code> and <code>&quot;1012 AB&quot;</code> both match
 <code>&quot;1012 AB&quot;</code>.</p>
 <p><code>sort()</code> sorts by encoded value.</p>
-<p>To turn bare encoded values, e.g. values read back from a database or
-a file, back into a <code>naxp_encoded</code> vector, use
+<p>To turn underlying encoded values, e.g. values read back from a
+database or a file, back into a <code>naxp_encoded</code> vector, use
 <code>naxp_encoded()</code>:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">naxp_encoded</span>(<span class="fu">c</span>(<span class="dv">684114</span>, <span class="dv">0</span>), NL_postcode_x)</span>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">naxp_encoded</span>(<span class="fu">c</span>(<span class="dv">684114</span>, <span class="dv">0</span>), postcode_naxp)</span>
 <span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co">#&gt; &lt;naxp_encoded[2]&gt; \9\9\9\9 \s!! \A\A</span></span>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; [1] 1012 AB       &lt;invalid (0)&gt;</span></span></code></pre></div>
 <p>It checks every value, so an illegal one is an error:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">naxp_encoded</span>(<span class="dv">6760001</span><span class="dt">L</span>, NL_postcode_x)</span>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">naxp_encoded</span>(<span class="dv">6760001</span><span class="dt">L</span>, postcode_naxp)</span>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co">#&gt; Error in `naxp_encoded()`:</span></span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt; ! values[1] is 6760001, above the naxp&#39;s maximum encoded value of 6760000.</span></span></code></pre></div>
-</div>
-<div id="naxp-constraints-in-r" class="section level2">
-<h2><strong>naxp</strong> constraints in R</h2>
-<p>The <strong>naxp</strong> specification permits up to
-2<sup>64</sup>−1 encoded values but R does not have built-in 64-bit
-integers. Consequently,</p>
-<ul>
-<li><strong>naxp</strong>s with a maximum encoded value up to
-2<sup>31</sup>−1 are stored as <code>integer</code>,</li>
-<li><strong>naxp</strong>s with a maximum encoded value up to
-2<sup>53</sup> are stored as <code>double</code>, otherwise</li>
-<li>the functions that return or accept encoded values, such as
-<code>naxp_encode()</code> and <code>naxp_decode()</code>, raise an
-error<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a>.</li>
-</ul>
 </div>
 <div id="standard-naxps" class="section level2">
 <h2>Standard <strong>naxp</strong>s</h2>
 <p>Standard <strong>naxp</strong>s are provided for widely used code
-systems. The benefits are:</p>
+systems. Their benefits are:</p>
 <ul>
 <li>Safety – a hand-written pattern can contain mistakes that silently
 change the encoding, whereas a standard one has been tested and is fixed
@@ -496,8 +481,8 @@ encoded value.</li>
 <span id="cb11-12"><a href="#cb11-12" tabindex="-1"></a><span class="co">#&gt; 10 flight-designator            strict</span></span></code></pre></div>
 <p>We could have created our Netherlands postcode <strong>naxp</strong>
 using</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>NL_postcode_x2 <span class="ot">&lt;-</span> <span class="fu">naxp_standard</span>(<span class="st">&quot;nl-postcode&quot;</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">naxp_compare</span>(NL_postcode_x, NL_postcode_x2)</span>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>std_postcode_naxp <span class="ot">&lt;-</span> <span class="fu">naxp_standard</span>(<span class="st">&quot;nl-postcode&quot;</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">naxp_compare</span>(postcode_naxp, std_postcode_naxp)</span>
 <span id="cb12-3"><a href="#cb12-3" tabindex="-1"></a><span class="co">#&gt;   accepted_text        encoding canonical_forms </span></span>
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="co">#&gt;         &quot;equal&quot;         &quot;equal&quot;         &quot;equal&quot;</span></span></code></pre></div>
 <p>All three relationships are “equal”, which means that our
@@ -518,8 +503,8 @@ the Netherlands).</p>
 variant for Netherlands postcodes, but is this safe to use without
 re-encoding the encoded values we’ve already stored?</p>
 <p>Let’s find out:</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>NL_postcode_HT_x <span class="ot">&lt;-</span> <span class="fu">naxp_standard</span>(<span class="st">&quot;nl-postcode&quot;</span>, <span class="st">&quot;hyphen-tolerant&quot;</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">naxp_compare</span>(NL_postcode_x, NL_postcode_HT_x)</span>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>ht_postcode_naxp <span class="ot">&lt;-</span> <span class="fu">naxp_standard</span>(<span class="st">&quot;nl-postcode&quot;</span>, <span class="st">&quot;hyphen-tolerant&quot;</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a><span class="fu">naxp_compare</span>(postcode_naxp, ht_postcode_naxp)</span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a><span class="co">#&gt;   accepted_text        encoding canonical_forms </span></span>
 <span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt;     &quot;subset_of&quot;     &quot;subset_of&quot;         &quot;equal&quot;</span></span></code></pre></div>
 <p>This comparison tells us:</p>
@@ -543,11 +528,11 @@ accepts text that is invalid under the existing
 <span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;1012 AB&quot;        &quot;1012AB&quot;         &quot;1012-AB&quot;        &quot;not a postcode&quot;</span></span>
 <span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a></span>
 <span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co"># Rejects &quot;1012-AB&quot;:</span></span>
-<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="fu">as.integer</span>(<span class="fu">naxp_encode</span>(postcodes_as_text, NL_postcode_x))</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a><span class="fu">as.integer</span>(<span class="fu">naxp_encode</span>(postcodes_as_text, postcode_naxp))</span>
 <span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a><span class="co">#&gt; [1] 684114 684114      0      0</span></span>
 <span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a></span>
 <span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="co"># Accepts &quot;1012-AB&quot;:</span></span>
-<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="fu">as.integer</span>(<span class="fu">naxp_encode</span>(postcodes_as_text, NL_postcode_HT_x))</span>
+<span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a><span class="fu">as.integer</span>(<span class="fu">naxp_encode</span>(postcodes_as_text, ht_postcode_naxp))</span>
 <span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt; [1] 684114 684114 684114      0</span></span></code></pre></div>
 <p>See <a href="https://naxp.org/migrate/">naxp.org/migrate</a> to play
 with an interactive version (which also helps interpret the results if
@@ -571,6 +556,21 @@ its location.</p>
 <span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt; [1] 9</span></span></code></pre></div>
 <p>The <code>NAXP...</code> error codes are the same in every
 <strong>naxp</strong> library.</p>
+</div>
+<div id="naxp-constraints-in-r" class="section level2">
+<h2><strong>naxp</strong> constraints in R</h2>
+<p>The <strong>naxp</strong> specification permits up to
+2<sup>64</sup>−1 encoded values but R does not have built-in 64-bit
+integers. Consequently,</p>
+<ul>
+<li><strong>naxp</strong>s with a maximum encoded value up to
+2<sup>31</sup>−1 are stored as <code>integer</code>,</li>
+<li><strong>naxp</strong>s with a maximum encoded value up to
+2<sup>53</sup> are stored as <code>double</code>, otherwise</li>
+<li>the functions that return or accept encoded values, such as
+<code>naxp_encode()</code> and <code>naxp_decode()</code>, raise an
+error<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a>.</li>
+</ul>
 </div>
 <div id="code-generation" class="section level2">
 <h2>Code generation</h2>

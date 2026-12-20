@@ -6,14 +6,18 @@
 
 #' Standard naxps
 #'
-#' `naxp_standard()` gives one of the standard naxps built into every naxp
-#' library, and `naxp_standards()` lists them all.
+#' `naxp_standard()` returns one of the standard naxps that are built into every
+#' naxp library, and `naxp_standards()` lists them all.
 #'
 #' The standard naxps are for widely used code systems such as postcodes. Each
-#' has an id, such as `"uk-postcode"`, and one or more variants, one of which is
-#' `"default"`. The id and the variant are matched without regard to ASCII case.
-#' Once published, a standard naxp never changes, so values encoded with it
-#' keep their meaning.
+#' standard has
+#' - an id, such as `"uk-postcode"`, and
+#' - one or more variants, one of which is `"default"`.
+#'
+#' Ids and variants are matched without regard to ASCII case.
+#'
+#' Once published, a standard naxp *never* changes, which means that values
+#' encoded with it keep their meaning.
 #'
 #' The standard naxps are described at <https://naxp.org/standard/>.
 #'
@@ -29,10 +33,13 @@
 #'   prints, in Markdown).
 #'
 #' @examples
-#' uk_postcode <- naxp_standard("uk-postcode")
-#' naxp_encode(c("EC4M 7AA", "EC4M7AA", "B1 1AA"), uk_postcode)
+#' postcodes_as_text <- c("B11AA", "B1 1AA", "B1   1AA")
 #'
-#' naxp_standard("nl-postcode", "no-separator")
+#' default_naxp <- naxp_standard("uk-postcode")
+#' naxp_encode(postcodes_as_text, default_naxp)
+#'
+#' padding_tolerant_naxp <- naxp_standard("uk-postcode", "padding-tolerant")
+#' naxp_encode(postcodes_as_text, padding_tolerant_naxp)
 #'
 #' naxp_standards()[, c("id", "variant")]
 #' @export

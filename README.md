@@ -14,6 +14,8 @@
 experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 <!-- badges: end -->
 
+Documentation: <https://r-naxp.logmu.org/>
+
 Dealing with postcodes, flight numbers and other alphanumeric data codes
 is a common problem. Handling strings is cumbersome and the codes
 themselves can often be written in multiple different ways – for
@@ -99,3 +101,26 @@ naxp_decode(postcodes)
 
 <a href="https://r-naxp.logmu.org/articles/naxp.html" class="btn btn-primary btn-lg">Get
 started</a>
+
+## Trade marks
+
+The Apache Licence 2.0 covering this repository does not grant
+permission to use the **naxp** name, logos or icons. The **naxp** logo
+and icon files in `man/figures/logo.svg` and `pkgdown/favicon/` are
+Copyright 2026 Tim Gordon, all rights reserved.
+
+These are always fine and need no permission:
+
+- Saying that your software implements, supports or is compatible with
+  **naxp**.
+- Descriptive package names such as `rust-naxp`.
+- Re-using the **naxp** logo in connection with the above.
+
+Please do not:
+
+- Name a package or product plainly `naxp`.
+- Imply that your work is the official one.
+- Alter the **naxp** logo files.
+
+If you want to do something not covered by these guidelines then please
+open an issue in this GitHub repo.

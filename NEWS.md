@@ -1,3 +1,24 @@
+# naxp 0.2.0
+
+- `is.na()` and `anyNA()` report an encoded value of `0` as missing in a
+  `naxp_encoded` vector. The stored value is still `0`, so `as.numeric()`,
+  `complete.cases()` and functions built on vctrs, such as `tidyr::drop_na()`,
+  still see `0`.
+- Assigning `NA` into a `naxp_encoded` vector stores `0`, so `x[i] <- NA` and
+  `is.na(x) <- i` work.
+- Indexing a `naxp_encoded` vector out of range or with `NA` gives `0`, not
+  `NA`.
+- `summary()` gives the number of valid, invalid and distinct values in a
+  `naxp_encoded` vector. It was an error, as was `summary()` of a data frame
+  with a `naxp_encoded` column.
+- `as.list()` keeps the naxp on each element of a `naxp_encoded` vector, so
+  `lapply()`, `sapply()`, `vapply()` and `Filter()` work. They passed on bare
+  numbers, so a comparison with text was always `FALSE`.
+- `is.numeric()` is `FALSE` for a `naxp_encoded` vector, as for a factor or a
+  `Date`. It was `TRUE`.
+- `mean()` and `median()` of a `naxp_encoded` vector are errors, as `max()`
+  already was. So is `diff()`, which returned a corrupt vector with no naxp.
+
 # naxp 0.1.0
 
 Initial CRAN release. It wraps the naxp C++ library 0.15.0.
